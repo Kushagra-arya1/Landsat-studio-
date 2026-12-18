@@ -1,0 +1,9 @@
+# Landsat Studio V2
+Local Streamlit app. Extract this folder beside your existing landsat_web folder, inside Landsat_Studio. Stop V1 with Ctrl+C. From Landsat_Studio PowerShell:
+
+    .\.venv\Scripts\python.exe -m pip install -r .\landsat_v2\requirements.txt
+    .\.venv\Scripts\python.exe -m streamlit run .\landsat_v2\app.py --server.address localhost
+
+Paste the USGS root folder path; verify each scene path and BASINt.shp path. Uncheck Clip to basin boundary to skip clipping. Keep shapefile companion files together. Inspect input scenes first. Review dates; only allow multi-date mosaics if appropriate for the study. Use 150 m for a quick preview, 30 m for final analysis. The app reads all seven original SR bands, MTL.txt, QA_PIXEL and QA_RADSAT for each scene. Duplicate files ending in (1) are ignored. Outputs are written to a unique local run folder, never to original inputs.
+
+Outputs: seven scaled float32 merged band GeoTIFFs, NDVI/NDWI/NDBI float32 GeoTIFFs, stretched RGB/FCC uint8 GeoTIFFs, PNG previews, statistics.csv, manifest.json, and Scene_source.tif (source scene ID per pixel). Negative reflectances excluded from indices; valid all-band observations selected consistently; cloud, fill, cirrus, dilated cloud, shadow, snow and saturation in any SR band plus terrain occlusion masked. Overlap priority is lowest scene-level cloud percentage; no blending or temporal normalization. Nearest-neighbour resampling, first scene projected CRS, target aligned grid. Coarse previews are not final scientific results. RGB/FCC stretch uses sampled percentiles and is for visualization only. No DEM analysis in this release. Aerosol quality is not masked. Check coverage, dates, statistics and georeferencing in GIS before interpreting. Partial run folders after errors must be discarded. Allow ample disk space for full resolution. Tested on synthetic raster scenes, not your actual files; browser UI not tested in this environment.

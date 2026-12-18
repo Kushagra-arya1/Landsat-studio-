@@ -1,0 +1,51 @@
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+site-packages/
+*.pyc
+.pytest_cache/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Credentials
+.env
+.env.*
+.streamlit/secrets.toml
+*credentials.json
+
+# V4.1 under development
+/Landsat_Studio_V4_1/
+
+# Generated outputs and reference data
+outputs/
+/Reference_Data/
+
+# Large geospatial datasets
+*.tif
+*.tiff
+*.jp2
+*.img
+*.npz
+*.npy
+
+# AI model weights
+*.pt
+*.pth
+*.joblib
+*.safetensors
+*.pkl
+*.ckpt
+
+# Archives and temporary files
+*.zip
+*.tar
+*.gz
+*.log
+*.tmp
+
+# Backup launcher
+/Start_Landsat_Backup.bat
